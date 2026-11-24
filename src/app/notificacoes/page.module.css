@@ -1,27 +1,143 @@
-.card {
-  width: 100%;
+
+.overlay {
   min-height: 100vh;
-  background: #f3f4f6;
-}
-
-.header {
-  height: 60px;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  background: #f3f4f6;
+  font-family: system-ui, sans-serif;
+}
 
+.card {
+  width: 100%;
+  max-width: 640px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #0000001f;
+}
+
+.header {
+  position: relative;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
   background: #6f8a6a;
+  border-top: 3px solid #a78bfa;
 }
 
 .header h1 {
   margin: 0;
+  font-size: 18px;
+}
 
+.backButton {
+  position: absolute;
+  left: 20px;
   color: white;
+  font-size: 22px;
+  text-decoration: none;
+}
 
-  font-size: 16px;
+.headerSpacer {
+  display: none;
 }
 
 .body {
-  min-height: calc(100vh - 60px);
+  flex: 1;
+  background: white;
+}
+
+.notificacao {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 20px;
+  border: none;
+  border-bottom: 1px solid #b8b8bd;
+  background: white;
+  color: #111;
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.notificacao:hover {
+  background: #f7f8f7;
+}
+
+.iconeSino {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconeSino svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+.notificacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.conteudoNotificacao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tituloNotificacao {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dataNotificacao {
+  color: #777;
+  font-size: 11px;
+}
+
+.estado {
+  padding: 20px;
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+
+.estadoErro {
+  padding: 20px;
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .card {
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

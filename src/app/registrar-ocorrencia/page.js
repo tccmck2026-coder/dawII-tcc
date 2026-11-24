@@ -299,6 +299,7 @@ export default function RegistrarOcorrencia() {
         });
         return;
       }
+      
     } else {
       const { data, error } = await supabase
         .from("ocorrencia")
@@ -378,6 +379,18 @@ export default function RegistrarOcorrencia() {
         </header>
 
         <div className={styles.body}>
+          {mensagem && (
+                <p
+                  className={
+                    mensagem.tipo === "erro"
+                      ? styles.erro
+                      : styles.sucesso
+                  }
+                >
+                  {mensagem.texto}
+                </p>
+              )}
+
           {carregando ? (
             <p className={styles.carregando}>
               Carregando ocorrência...
@@ -545,17 +558,7 @@ export default function RegistrarOcorrencia() {
                 />
               </div>
 
-              {mensagem && (
-                <p
-                  className={
-                    mensagem.tipo === "erro"
-                      ? styles.erro
-                      : styles.sucesso
-                  }
-                >
-                  {mensagem.texto}
-                </p>
-              )}
+              
 
               <div className={styles.actions}>
                 <button

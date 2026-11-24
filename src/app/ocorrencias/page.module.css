@@ -1,3 +1,4 @@
+
 .overlay {
   min-height: 100vh;
   display: flex;
@@ -36,13 +37,30 @@
 }
 
 .backButton {
+  padding: 0;
   color: #fff;
-  font-size: 18px;
+  background: transparent;
+  border: 0;
+  font-size: 24px;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.headerSpacer {
-  width: 18px;
+.headerEspaco {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.botaoNotificacoes {
+  width: 24px;
+  display: flex;
+  justify-content: flex-end;
+  color: #fff;
+}
+
+.botaoNotificacoes svg {
+  width: 20px;
+  height: 20px;
 }
 
 .body {
@@ -73,6 +91,11 @@
   padding: 14px 16px;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
+  cursor: pointer;
+}
+
+.ocorrenciaCard:hover {
+  background: #fafafa;
 }
 
 .topo,
@@ -219,10 +242,38 @@
 }
 
 .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 12px 20px;
   color: #6b7280;
   border-top: 1px solid #e5e7eb;
   font-size: 12px;
+}
+
+.botaoRegistrar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f8a6a;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.botaoRegistrar span {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: #6f8a6a;
+  border-radius: 50%;
+  font-size: 17px;
+}
+
+.botaoRegistrar:hover {
+  opacity: 0.8;
 }
 
 .menuWrapper {
@@ -289,6 +340,100 @@
   background: #fee2e2;
 }
 
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtros select,
+.filtros input {
+  flex: 1;
+  min-width: 130px;
+  padding: 8px;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* Visualização da ocorrência */
+
+.detalheBody {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow-y: auto;
+  padding: 24px 20px;
+}
+
+.detalheTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detalheSecao {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detalheSecao:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detalheSecao h2 {
+  margin: 0;
+  color: #4f6b4c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detalheSecao p {
+  margin: 0;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.detalheStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.listaEnvolvidos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.envolvidoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #374151;
+  font-size: 13px;
+}
+
+.envolvidoInfo {
+  color: #6b7280;
+  font-size: 12px;
+}
+
 @media (max-width: 600px) {
   .overlay {
     align-items: stretch;
@@ -327,5 +472,20 @@
 
   .data {
     margin-left: 6px;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+
+  .filtros select,
+  .filtros input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .detalheBody {
+    gap: 20px;
+    padding: 20px 16px;
   }
 }
