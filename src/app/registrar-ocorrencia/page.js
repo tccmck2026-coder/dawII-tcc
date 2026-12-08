@@ -558,8 +558,6 @@ export default function RegistrarOcorrencia() {
                 />
               </div>
 
-              
-
               <div className={styles.actions}>
                 <button
                   type="button"

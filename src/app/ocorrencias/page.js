@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -76,7 +75,6 @@ export default function Ocorrencias() {
   const [dataFiltro, setDataFiltro] = useState("");
   const [tipoEnvolvido, setTipoEnvolvido] = useState("");
 
-  // Busca as ocorrências cadastradas.
   useEffect(() => {
     async function buscarOcorrencias() {
       setCarregando(true);
@@ -143,7 +141,6 @@ export default function Ocorrencias() {
     buscarOcorrencias();
   }, [status, dataFiltro, tipoEnvolvido]);
 
-  // Abre automaticamente a ocorrência recebida pela URL.
   useEffect(() => {
     const parametros = new URLSearchParams(window.location.search);
     const id = parametros.get("visualizar");
@@ -216,7 +213,6 @@ export default function Ocorrencias() {
     setMenuAberto(null);
   }
 
-  // Retorna para a lista e remove o parâmetro da URL.
   function voltarLista() {
     setOcorrenciaSelecionada(null);
     setErro("");
@@ -254,14 +250,6 @@ export default function Ocorrencias() {
             </>
           ) : (
             <>
-              <Link
-                href="/ocorrencias"
-                className={styles.backButton}
-                aria-label="Voltar para ocorrências"
-              >
-                ←
-              </Link>
-
               <h1>Ocorrências</h1>
 
               <Link
@@ -609,7 +597,7 @@ export default function Ocorrencias() {
                 className={styles.botaoRegistrar}
               >
                 Registrar ocorrência
-                <span>+</span>
+                <span> + </span>
               </Link>
             </footer>
           </>

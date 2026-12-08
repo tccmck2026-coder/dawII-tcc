@@ -1,4 +1,3 @@
-
 .overlay {
   min-height: 100vh;
   display: flex;
@@ -358,8 +357,6 @@
   font: inherit;
   font-size: 12px;
 }
-
-/* Visualização da ocorrência */
 
 .detalheBody {
   display: flex;
